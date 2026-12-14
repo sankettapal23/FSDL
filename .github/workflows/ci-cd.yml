@@ -1,0 +1,39 @@
+name: Travel_Mate CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install and check backend
+        working-directory: Pract_3/backend
+        run: |
+          npm ci
+          node --check server.js
+          node --check db.js
+
+      - name: Install and build frontend
+        working-directory: Pract_3/frontend
+        run: |
+          npm ci
+          npm run build
+
+  deploy-render:
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
+    steps:
+      - name: Trigger Render Deploy Hook
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
