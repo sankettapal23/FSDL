@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "FitPulse API (FSDL Mini Project)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "adminToken", "value": "" },
+    { "key": "memberToken", "value": "" },
+    { "key": "createdId", "value": "7" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "2. Admin Login",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set(\"adminToken\", pm.response.json().token);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"admin@fitpulse.com\",\"password\":\"pass@123\"}" }
+      }
+    },
+    {
+      "name": "3. Member Login",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set(\"memberToken\", pm.response.json().token);"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"member@fitpulse.com\",\"password\":\"pass@123\"}" }
+      }
+    },
+    {
+      "name": "4. Get All Plans (Member)",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{memberToken}}", "type": "string" }] },
+        "method": "GET",
+        "url": "{{baseUrl}}/api/plans"
+      }
+    },
+    {
+      "name": "5. Get Summary (Member)",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{memberToken}}", "type": "string" }] },
+        "method": "GET",
+        "url": "{{baseUrl}}/api/plans/summary"
+      }
+    },
+    {
+      "name": "6. Create Plan as Admin (201)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.collectionVariables.set(\"createdId\", pm.response.json().data.id);"] } }],
+      "request": {
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/plans",
+        "body": { "mode": "raw", "raw": "{\"name\":\"Core & Mobility\",\"level\":\"beginner\",\"duration_weeks\":6,\"price\":2200,\"description\":\"Core stability and joint mobility\"}" }
+      }
+    },
+    {
+      "name": "7. Create Plan as Member (403)",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{memberToken}}", "type": "string" }] },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/plans",
+        "body": { "mode": "raw", "raw": "{\"name\":\"Test Plan\",\"level\":\"beginner\",\"duration_weeks\":4,\"price\":1000,\"description\":\"Should fail with 403\"}" }
+      }
+    },
+    {
+      "name": "8. Delete Created Plan as Admin (200)",
+      "request": {
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/plans/{{createdId}}"
+      }
+    }
+  ]
+}
