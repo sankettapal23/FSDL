@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore handpicked travel destinations with Travel_Mate.">
+  <title>Destinations | Travel_Mate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><nav class="navbar container" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span> Travel<span>_Mate</span></a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a class="active" href="destinations.html">Destinations</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a class="nav-cta" href="contact.html">Plan a trip <span>↗</span></a></li></ul>
+  </nav></header>
+  <main>
+    <section class="page-hero destinations-hero"><div class="container page-hero-content"><p class="eyebrow light">COLLECT MOMENTS, NOT THINGS</p><h1>Find your<br><em>somewhere.</em></h1><p>Every destination has a different kind of magic. Which one is calling you?</p></div></section>
+    <section class="section container">
+      <div class="section-heading destination-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Explore the <em>collection.</em></h2></div><p class="muted">A few good places to begin your next adventure.</p></div>
+      <div class="filter-bar" role="group" aria-label="Filter destinations">
+        <button class="filter-btn active" data-filter="all">All places</button><button class="filter-btn" data-filter="beach">Beach</button><button class="filter-btn" data-filter="mountain">Mountains</button><button class="filter-btn" data-filter="culture">Culture</button>
+      </div>
+      <div class="destination-grid full-grid" id="destination-list" aria-live="polite">
+        <article class="destination-card" data-category="beach"><img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85" alt="Goa beach"><div class="card-overlay"><span class="card-tag">BEACH · INDIA</span><h3>Goa</h3><p>Coastal charm and laid-back days</p><span class="price-note">From ₹8,000 / person</span></div></article>
+        <article class="destination-card" data-category="mountain"><img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=85" alt="Manali mountains"><div class="card-overlay"><span class="card-tag">MOUNTAIN · INDIA</span><h3>Manali</h3><p>Pine forests and Himalayan views</p><span class="price-note">From ₹5,000 / person</span></div></article>
+        <article class="destination-card" data-category="mountain"><img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=85" alt="Kashmir lake and mountains"><div class="card-overlay"><span class="card-tag">MOUNTAIN · INDIA</span><h3>Kashmir</h3><p>Still lakes and unforgettable valleys</p><span class="price-note">From ₹12,000 / person</span></div></article>
+        <article class="destination-card" data-category="culture"><img src="https://images.unsplash.com/photo-1567157577867-05ikov3c9e7?auto=format&fit=crop&w=900&q=85" alt="Jaipur palace architecture"><div class="card-overlay"><span class="card-tag">CULTURE · INDIA</span><h3>Jaipur</h3><p>Colourful streets and royal history</p><span class="price-note">From ₹6,000 / person</span></div></article>
+        <article class="destination-card" data-category="beach"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=85" alt="Kerala tropical backwaters"><div class="card-overlay"><span class="card-tag">COAST · INDIA</span><h3>Kerala</h3><p>Backwaters, greenery and spice trails</p><span class="price-note">From ₹9,000 / person</span></div></article>
+        <article class="destination-card" data-category="culture"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=85" alt="Taj Mahal in Agra"><div class="card-overlay"><span class="card-tag">HERITAGE · INDIA</span><h3>Agra</h3><p>Timeless architecture and stories</p><span class="price-note">From ₹4,000 / person</span></div></article>
+      </div>
+      <p class="empty-state" id="empty-state" hidden>No destinations in this category yet. Try another filter.</p>
+      <div class="center-action"><a class="btn btn-dark" href="contact.html">Ask us about a trip <span>↗</span></a></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.html"><span class="brand-mark">✦</span> Travel<span>_Mate</span></a><p>Made for the moments that move you.</p><div class="footer-bottom"><span>© <span data-year></span> Travel_Mate</span><span>Explore more. Worry less.</span></div></div></footer>
+</body>
+</html>

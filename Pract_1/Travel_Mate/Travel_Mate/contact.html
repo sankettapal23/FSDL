@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Travel_Mate to start planning your next journey.">
+  <title>Contact | Travel_Mate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><nav class="navbar container" aria-label="Main navigation">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span> Travel<span>_Mate</span></a>
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html">Home</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About</a></li><li><a class="active" href="contact.html">Contact</a></li><li><a class="nav-cta" href="destinations.html">Explore trips <span>↗</span></a></li></ul>
+  </nav></header>
+  <main>
+    <section class="page-hero contact-hero"><div class="container page-hero-content"><p class="eyebrow light">LET'S MAKE IT HAPPEN</p><h1>Tell us where<br>you'd <em>rather be.</em></h1><p>Have a question or an idea for your next trip? We'd love to hear from you.</p></div></section>
+    <section class="section container contact-layout">
+      <div class="contact-info"><p class="eyebrow">GET IN TOUCH</p><h2>Every great trip<br>starts with <em>hello.</em></h2><p class="muted">Send us a message and take the first step towards your next adventure.</p>
+        <div class="contact-detail"><span class="detail-icon">✉</span><div><small>EMAIL</small><a href="mailto:hello@travelmate.example">hello@travelmate.example</a></div></div>
+        <div class="contact-detail"><span class="detail-icon">⌖</span><div><small>LOCATION</small><span>Pune, Maharashtra, India</span></div></div>
+        <div class="contact-detail"><span class="detail-icon">◷</span><div><small>RESPONSE HOURS</small><span>Monday – Friday, 9 AM – 6 PM</span></div></div>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <h3>Send a message</h3><p class="muted form-intro">All fields marked * are required.</p>
+        <div class="form-row"><div class="form-field"><label for="name">Your name *</label><input type="text" id="name" name="name" placeholder="e.g. Alex Morgan" required minlength="2"><small class="error-message" id="name-error"></small></div>
+        <div class="form-field"><label for="email">Email address *</label><input type="email" id="email" name="email" placeholder="you@example.com" required><small class="error-message" id="email-error"></small></div></div>
+        <div class="form-field"><label for="subject">What are you thinking about?</label><select id="subject" name="subject"><option value="">Choose a topic</option><option>Trip planning</option><option>Destination information</option><option>Feedback</option><option>Something else</option></select></div>
+        <div class="form-field"><label for="message">Your message *</label><textarea id="message" name="message" rows="5" placeholder="Tell us a little about your travel idea..." required minlength="10"></textarea><small class="error-message" id="message-error"></small></div>
+        <button class="btn btn-dark submit-btn" type="submit">Send message <span>↗</span></button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand brand-footer" href="index.html"><span class="brand-mark">✦</span> Travel<span>_Mate</span></a><p>Made for the moments that move you.</p><div class="footer-bottom"><span>© <span data-year></span> Travel_Mate</span><span>Explore more. Worry less.</span></div></div></footer>
+</body>
+</html>

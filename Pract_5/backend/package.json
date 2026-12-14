@@ -1,0 +1,24 @@
+{
+  "name": "travel-mate-api",
+  "version": "3.0.0",
+  "description": "Travel_Mate Destinations REST API with SQLite, JWT Authentication, and Role-Based Access Control (Experiment 4)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": ["travel", "rest", "api", "express", "sqlite", "jwt", "rbac"],
+  "author": "Sanket Hiraman Tapal",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
